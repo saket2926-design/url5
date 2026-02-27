@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grok · Social Intelligence AI · 2026 Deep Dive</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #0b0510;
+            --bg-card: #130d1f;
+            --bg-elevated: #1e1633;
+            --border: #2d1f45;
+            --primary: #a855f7;
+            --primary-glow: rgba(168,85,247,0.3);
+            --secondary: #ec4899;
+            --accent: #22d3ee;
+            --text-primary: #f1e8ff;
+            --text-secondary: #c9b9e8;
+            --text-muted: #8b7aa8;
+            --warn: #f97316;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Background grid */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(168,85,247,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168,85,247,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 {
+            width: 600px; height: 600px;
+            background: rgba(168,85,247,0.15);
+            top: -200px; left: -200px;
+        }
+        .orb-2 {
+            width: 700px; height: 700px;
+            background: rgba(236,72,153,0.1);
+            bottom: -300px; right: -200px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(168,85,247,0.2);
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-deep);
+            font-weight: 800;
+            font-size: 24px;
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+        .logo-text span {
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin: 80px 0 100px;
+        }
+        .hero-left .badge {
+            display: inline-block;
+            background: rgba(168,85,247,0.1);
+            border: 1px solid rgba(168,85,247,0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        .hero-left h1 {
+            font-size: clamp(42px, 5vw, 72px);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        .hero-left h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        .hero-left p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .hero-stat .num {
+            font-size: 38px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        .hero-stat .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .hero-right {
+            background: var(--bg-elevated);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 30px 60px -20px black;
+        }
+        .hero-right img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+        }
+
+        /* Section headers */
+        .section-header {
+            margin: 80px 0 40px;
+        }
+        .section-tag {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            max-width: 600px;
+            line-height: 1.2;
+        }
+        .section-header h2 em {
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        /* Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 30px 0;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            background: var(--bg-elevated);
+        }
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        .card .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        /* Metric tiles */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .metric {
+            background: linear-gradient(135deg, rgba(168,85,247,0.05), rgba(236,72,153,0.03));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+        .metric::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
+        }
+        .metric-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 44px;
+            font-weight: 600;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Timeline */
+        .timeline-wrapper {
+            position: relative;
+            padding: 40px 0 20px;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            opacity: 0.3;
+        }
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0;
+        }
+        .timeline-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .timeline-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 4px rgba(168,85,247,0.12), var(--primary-glow);
+            margin-bottom: 18px;
+            z-index: 2;
+            transition: 0.3s;
+        }
+        .timeline-node:hover .timeline-dot {
+            background: var(--primary);
+            box-shadow: 0 0 0 8px rgba(168,85,247,0.18);
+        }
+        .timeline-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .timeline-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.5;
+            padding: 0 4px;
+        }
+        .timeline-icon {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        /* Bar chart */
+        .chart-container {
+            margin: 20px 0;
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+        }
+        .chart-bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .chart-bar-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--primary);
+        }
+        .chart-bar {
+            width: 100%;
+            border-radius: 7px 7px 0 0;
+            background: linear-gradient(0deg, var(--primary), var(--secondary));
+            transition: height 1.3s cubic-bezier(0.2,0.8,0.3,1);
+            box-shadow: 0 -4px 18px var(--primary-glow);
+        }
+        .chart-bar-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Ecosystem diagram */
+        .eco {
+            background: var(--bg-elevated);
+            border-radius: 32px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .eco::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(168,85,247,0.06), transparent 70%);
+        }
+        .eco-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .eco-logo {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.1));
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 20px 32px;
+            box-shadow: var(--primary-glow);
+        }
+        .eco-logo .name {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .eco-logo .sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .eco-node {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .eco-node:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .eco-node .icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .eco-node .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .eco-node .desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Pros/cons */
+        .proscons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 8px;
+        }
+        .procon {
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid;
+        }
+        .procon.pro {
+            background: rgba(34,211,238,0.04);
+            border-color: rgba(34,211,238,0.2);
+        }
+        .procon.con {
+            background: rgba(249,115,22,0.04);
+            border-color: rgba(249,115,22,0.2);
+        }
+        .procon h3 {
+            margin-bottom: 16px;
+        }
+        .procon.pro h3 {
+            color: var(--accent);
+        }
+        .procon.con h3 {
+            color: var(--warn);
+        }
+        .procon ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .procon ul li {
+            font-size: 13px;
+            line-height: 1.6;
+            padding-left: 18px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        .procon ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .procon.pro ul li::before {
+            background: var(--accent);
+        }
+        .procon.con ul li::before {
+            background: var(--warn);
+        }
+
+        /* Comparison table */
+        .cmp-table {
+            background: var(--bg-elevated);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin: 30px 0;
+        }
+        .cmp-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+        .cmp-row:last-child {
+            border-bottom: none;
+        }
+        .cmp-cell {
+            padding: 16px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .cmp-cell:first-child {
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(168,85,247,0.05);
+        }
+
+        /* Sources table */
+        .sources {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .sources th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .sources td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(168,85,247,0.08);
+            color: var(--text-secondary);
+        }
+        .sources td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0;
+            border-top: 1px solid rgba(168,85,247,0.15);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .footer-left {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .footer-left strong {
+            color: var(--primary);
+        }
+        .footer-right {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-right a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+        .footer-right a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero, .grid-2, .grid-3, .eco-grid, .proscons {
+                grid-template-columns: 1fr;
+            }
+            .timeline-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">Grok<span> · xAI</span></div>
+            </div>
+            <div class="nav-links">
+                <a href="#snapshot">Snapshot</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#funding">Funding</a>
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#compare">Compare</a>
+                <a href="#sources">Sources</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero" id="snapshot">
+            <div class="hero-left">
+                <div class="badge">CASE STUDY 05 · AI STRATEGY SERIES</div>
+                <h1>
+                    Grok<span>social intelligence AI</span>
+                </h1>
+                <p>How xAI leveraged a 600M‑user social platform to scale without cold‑start friction — and why that same embeddedness defines both its extraordinary reach and its structural limits.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="num">200–550M</div>
+                        <div class="label">X DAU range (company / tracker)</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">30–80M</div>
+                        <div class="label">Grok MAU (third‑party est.)</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">~$37B+</div>
+                        <div class="label">Total funding (all rounds, inc. debt)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <!-- abstract graphic -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23130d1f'/%3E%3Ccircle cx='200' cy='150' r='40' fill='%23a855f7' opacity='0.2'/%3E%3Ccircle cx='300' cy='200' r='60' fill='%23ec4899' opacity='0.15'/%3E%3Ccircle cx='400' cy='150' r='50' fill='%2322d3ee' opacity='0.15'/%3E%3Cpath d='M200 150 L280 190 M300 200 L380 170 M400 150 L320 180' stroke='%23a855f7' stroke-width='2' opacity='0.4'/%3E%3Ctext x='150' y='300' font-family='Inter' font-size='18' fill='%23ffffff' opacity='0.7'%3ExAI · Colossus%3C/text%3E%3C/svg%3E" alt="xAI network graphic">
+            </div>
+        </section>
+
+        <!-- Snapshot metrics -->
+        <div class="metrics-grid">
+            <div class="metric">
+                <div class="metric-num">200–550M</div>
+                <div class="metric-label">X DAU range (company claim 550M; independent trackers 125–260M)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-num">30–80M</div>
+                <div class="metric-label">Grok MAU (estimates vary by tracker; exact unverified)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-num">~$37B+</div>
+                <div class="metric-label">Total funding (public rounds + debt; some unconfirmed rounds excluded)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-num">$50B</div>
+                <div class="metric-label">Valuation (Dec 2024, Series C — reported)</div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <section id="timeline">
+            <div class="section-header">
+                <div class="section-tag">01 · TIMELINE</div>
+                <h2>From founding<br><em>to frontier model</em></h2>
+            </div>
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                <div class="timeline-grid">
+                    <div class="timeline-node">
+                        <div class="timeline-icon">🚀</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">Mar 2023</div>
+                        <div class="timeline-label">xAI founded (Elon Musk & team)</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon">🤖</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">Nov 2023</div>
+                        <div class="timeline-label">Grok‑1 launched — X Premium exclusive</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon">💰</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">May 2024</div>
+                        <div class="timeline-label">Series B: $6B raised · $24B valuation</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon">⚡</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">Dec 2024</div>
+                        <div class="timeline-label">Series C: $6B · $50B valuation · Colossus I online</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon">🔗</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">Mar 2025</div>
+                        <div class="timeline-label">xAI internal restructuring / deeper integration with X</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon">🌐</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">Feb 2026</div>
+                        <div class="timeline-label">Colossus: ~200k H100 GPUs (vendor confirmed) + expansion reported</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funding -->
+        <section id="funding">
+            <div class="section-header">
+                <div class="section-tag">02 · CAPITAL</div>
+                <h2>Funding rounds &<br><em>capital structure</em></h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="color: var(--primary);">Confirmed Rounds</h3>
+                    <table style="width:100%; border-collapse: collapse; margin-top: 16px;">
+                        <thead>
+                            <tr><th style="text-align:left; font-size:12px; color:var(--text-muted);">Round</th><th style="text-align:left;">Date</th><th style="text-align:left;">Raised</th><th style="text-align:left;">Valuation</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Series A</td><td>2023</td><td>$0.1B</td><td>seed</td></tr>
+                            <tr><td>Series B</td><td>May 2024</td><td>$6B</td><td>$24B</td></tr>
+                            <tr><td>Series C</td><td>Dec 2024</td><td>$6B</td><td>$50B</td></tr>
+                            <tr><td>Debt (Morgan Stanley)</td><td>2025</td><td>$5B</td><td>—</td></tr>
+                            <tr><td>Series D (reported, unconfirmed)</td><td>Sep 2025</td><td>$10B*</td><td>$200B*</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 16px;">* Series D details not publicly confirmed; shown as reported by some sources.</p>
+                    <div style="border-top:1px solid var(--border); margin-top:20px; padding-top:16px; display:flex; justify-content:space-between;">
+                        <span>Total raised (public rounds + debt)</span>
+                        <span style="font-family: 'JetBrains Mono'; color: var(--primary);">~$37B+</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent);">Cumulative Funding (public + debt)</h3>
+                    <div class="chart-container" id="fundingChart">
+                        <div class="chart-bar-wrapper"><span class="chart-bar-value">$0.1B</span><div class="chart-bar" style="height: 1px;"></div><span class="chart-bar-label">A</span></div>
+                        <div class="chart-bar-wrapper"><span class="chart-bar-value">$6B</span><div class="chart-bar" style="height: 34px;"></div><span class="chart-bar-label">B</span></div>
+                        <div class="chart-bar-wrapper"><span class="chart-bar-value">$12B</span><div class="chart-bar" style="height: 68px;"></div><span class="chart-bar-label">C</span></div>
+                        <div class="chart-bar-wrapper"><span class="chart-bar-value">$17B</span><div class="chart-bar" style="height: 96px;"></div><span class="chart-bar-label">Debt</span></div>
+                        <div class="chart-bar-wrapper"><span class="chart-bar-value">$27B</span><div class="chart-bar" style="height: 152px;"></div><span class="chart-bar-label">D*</span></div>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted); margin-top:12px;">Bar heights proportional to cumulative raised (max $27B → 152px). *Series D unconfirmed.</p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 20px;">
+                <h3 style="color: var(--secondary);">Compute & Revenue</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="value">~200k</div>
+                        <div>H100 GPUs operational (vendor confirmed, Feb 2026)</div>
+                        <p style="font-size:11px; color:var(--text-muted);">Reported expansion targets up to 1M; some industry blogs cite 500k–600k.</p>
+                    </div>
+                    <div>
+                        <div class="value">$0.8–1.1B</div>
+                        <div>X Premium ARR (estimated)</div>
+                        <p style="font-size:11px; color:var(--text-muted);">Multiple estimates; not a confirmed figure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Differentiator -->
+        <section id="differentiator">
+            <div class="section-header">
+                <div class="section-tag">03 · MOAT</div>
+                <h2>Real‑time social data<br><em>as structural advantage</em></h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Live Social Stream</h3>
+                    <p>Grok reasons over a real‑time feed of public X posts and trending discourse — a proprietary input that cannot be licensed, scraped at equivalent depth, or substituted by open‑web retrieval.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <h3>Full Vertical Integration</h3>
+                    <p>Since the March 2025 internal restructuring, xAI has deepened its integration with X, owning the distribution platform and its proprietary data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosystem -->
+        <section id="ecosystem">
+            <div class="section-header">
+                <div class="section-tag">04 · ECOSYSTEM</div>
+                <h2>Integration:<br><em>one system, not a layer</em></h2>
+            </div>
+            <div class="eco">
+                <div class="eco-header">
+                    <div class="eco-logo">
+                        <span class="name">⚡ GROK</span>
+                        <span class="sub">xAI · SOCIAL‑EMBEDDED · POST MERGER</span>
+                    </div>
+                </div>
+                <div class="eco-grid">
+                    <div class="eco-node">
+                        <div class="icon">📡</div>
+                        <div class="title">X Live Feed</div>
+                        <div class="desc">Real‑time posts, trends — internal data</div>
+                    </div>
+                    <div class="eco-node">
+                        <div class="icon">👤</div>
+                        <div class="title">User Profiles</div>
+                        <div class="desc">Social graph, engagement across platform</div>
+                    </div>
+                    <div class="eco-node">
+                        <div class="icon">💻</div>
+                        <div class="title">Developer API</div>
+                        <div class="desc">Commercial API with usage‑based pricing</div>
+                    </div>
+                    <div class="eco-node">
+                        <div class="icon">🚗</div>
+                        <div class="title">Tesla Integration</div>
+                        <div class="desc">Grok embedded in Tesla infotainment systems</div>
+                    </div>
+                    <div class="eco-node">
+                        <div class="icon">🖥️</div>
+                        <div class="title">Colossus Compute</div>
+                        <div class="desc">~200k H100 GPUs (vendor), expansion ongoing</div>
+                    </div>
+                    <div class="eco-node">
+                        <div class="icon">🎨</div>
+                        <div class="title">Aurora (Image Gen)</div>
+                        <div class="desc">Proprietary text‑to‑image model</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pros & Cons -->
+        <section id="proscons">
+            <div class="proscons">
+                <div class="procon pro">
+                    <h3>✅ Structural Advantages</h3>
+                    <ul>
+                        <li>Inherited massive user base from X eliminates cold‑start problem</li>
+                        <li>Real‑time X data unavailable to any competitor</li>
+                        <li>Deep integration — increasingly owns distribution</li>
+                        <li>Colossus: world‑scale AI infrastructure</li>
+                        <li>Tesla integration opens automotive channel</li>
+                    </ul>
+                </div>
+                <div class="procon con">
+                    <h3>⚠️ Structural Constraints</h3>
+                    <ul>
+                        <li>Core adoption tied to X platform health and reputation</li>
+                        <li>Structurally excluded from China</li>
+                        <li>Burn rate ~$1B/month creates capital dependency (reported)</li>
+                        <li>Revenue multiples high vs current base</li>
+                        <li>Content moderation controversies transfer reputational risk</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section id="compare">
+            <div class="section-header">
+                <div class="section-tag">05 · COMPARATIVE</div>
+                <h2>Three models of<br><em>AI platform adoption</em></h2>
+            </div>
+            <div class="cmp-table">
+                <div class="cmp-row">
+                    <div class="cmp-cell"></div>
+                    <div class="cmp-cell" style="color: var(--primary);">Grok / Social AI</div>
+                    <div class="cmp-cell">ChatGPT / Open Market</div>
+                </div>
+                <div class="cmp-row">
+                    <div class="cmp-cell">Platform Type</div>
+                    <div class="cmp-cell">Social‑embedded AI (parent of X)</div>
+                    <div class="cmp-cell">General‑purpose + API ecosystem</div>
+                </div>
+                <div class="cmp-row">
+                    <div class="cmp-cell">Distribution</div>
+                    <div class="cmp-cell">X platform native + Tesla + API</div>
+                    <div class="cmp-cell">Freemium web + Azure + API</div>
+                </div>
+                <div class="cmp-row">
+                    <div class="cmp-cell">Adoption Mechanism</div>
+                    <div class="cmp-cell">Social exposure, subscriptions</div>
+                    <div class="cmp-cell">Freemium, developer ecosystem</div>
+                </div>
+                <div class="cmp-row">
+                    <div class="cmp-cell">Data Source</div>
+                    <div class="cmp-cell">Real‑time proprietary social data</div>
+                    <div class="cmp-cell">Training + optional web search</div>
+                </div>
+                <div class="cmp-row">
+                    <div class="cmp-cell">China Access</div>
+                    <div class="cmp-cell">Structurally impossible (X blocked)</div>
+                    <div class="cmp-cell">Formally restricted</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sources -->
+        <section id="sources">
+            <div class="section-header">
+                <div class="section-tag">06 · SOURCES</div>
+                <h2>Data references</h2>
+            </div>
+            <table class="sources">
+                <thead><tr><th>#</th><th>Source</th><th>Date</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>xAI founding, funding rounds: CNBC, Reuters, xAI blog (2023–2024)</td><td>2023–2024</td></tr>
+                    <tr><td>2</td><td>X DAU estimates: company statements (550M), independent trackers (SimilarWeb 125M mobile DAU, others 200–260M)</td><td>2025–2026</td></tr>
+                    <tr><td>3</td><td>Grok MAU: AICPB, Fatjoe, DemandSage (Feb 2026); ranges vary by tracker</td><td>Feb 2026</td></tr>
+                    <tr><td>4</td><td>Colossus GPU count: NVIDIA/xAI joint announcements (~200k H100 confirmed); industry blogs report higher expansions</td><td>Feb 2026</td></tr>
+                    <tr><td>5</td><td>Burn rate: Bloomberg, Reuters (internal documents reported ~$1B/month)</td><td>2025</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>Grok</strong> · Social Intelligence AI · 2026 Deep Dive · AI Strategy Series · Case 05
+            </div>
+            <div class="footer-right">
+                <a href="#">CNBC</a>
+                <a href="#">xAI</a>
+                <a href="#">Reuters</a>
+                <a href="#">SimilarWeb</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
